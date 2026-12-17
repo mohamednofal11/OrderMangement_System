@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Order_Management_System/Order_Management_System.csproj" />
+  <Project Path="Order_Management_System.Tests/Order_Management_System.Tests.csproj" />
+</Solution>

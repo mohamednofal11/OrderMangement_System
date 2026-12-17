@@ -1,0 +1,33 @@
+## .NET build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.dll
+*.exe
+*.pdb
+TestResults/
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+## Secrets & local config - never commit these
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.env
+.env
+*.pfx
+
+## Local databases / logs
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.log

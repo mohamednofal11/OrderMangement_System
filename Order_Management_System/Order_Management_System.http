@@ -1,0 +1,53 @@
+@host = https://localhost:7099
+
+### 1. Register a customer (public). Role is always Customer.
+POST {{host}}/api/users/register
+Content-Type: application/json
+
+{
+  "userName": "Test Customer",
+  "email": "customer@example.com",
+  "password": "Passw0rd!",
+  "confirmPassword": "Passw0rd!"
+}
+
+### 2. Login (copy the token from the response)
+POST {{host}}/api/users/login
+Content-Type: application/json
+
+{ "email": "customer@example.com", "password": "Passw0rd!" }
+
+### 3. Products (public read)
+GET {{host}}/api/products
+
+### 4. Create a product (Admin token required)
+POST {{host}}/api/products
+Authorization: Bearer <ADMIN_TOKEN>
+Content-Type: application/json
+
+{ "product_name": "Keyboard", "product_price": 49.99, "stock": 20 }
+
+### 5. Place an order (Customer token). Prices/discount/customer come from the server.
+POST {{host}}/api/orders
+Authorization: Bearer <CUSTOMER_TOKEN>
+Content-Type: application/json
+
+{
+  "paymentMethod": "CreditCard",
+  "items": [ { "productId": 1, "quantity": 5 } ]
+}
+
+### 6. Order details (owner or Admin)
+GET {{host}}/api/orders/1
+Authorization: Bearer <CUSTOMER_TOKEN>
+
+### 7. Change status (Admin) - the customer is e-mailed
+PUT {{host}}/api/orders/1/status
+Authorization: Bearer <ADMIN_TOKEN>
+Content-Type: application/json
+
+{ "status": "Delivered" }
+
+### 8. Invoices (Admin)
+GET {{host}}/api/invoices
+Authorization: Bearer <ADMIN_TOKEN>
